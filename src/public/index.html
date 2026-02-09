@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Warm Kitchen — Recipe Sharing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🍯</div>
+      <div>
+        <h1>Warm Kitchen</h1>
+        <p>Recipe Sharing Website</p>
+      </div>
+    </div>
+
+    <div class="token-pill" id="tokenPill">
+      <span class="dot"></span>
+      <span id="authState">Not logged in</span>
+      <button class="btn btn-ghost" id="btnLogout" title="Logout">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+
+      <!-- ACCOUNT -->
+      <div class="card">
+        <h2>Your Account</h2>
+        <p class="muted">Register or Login to get JWT token.</p>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="register">Register</button>
+          <button class="tab" data-tab="login">Login</button>
+        </div>
+
+        <div class="tabpanes">
+          <form id="registerForm" class="pane show">
+            <label>Username
+              <input name="username" placeholder="kamal_kitchen" required minlength="2" />
+            </label>
+            <label>Email
+              <input name="email" type="email" placeholder="kamal@mail.com" required />
+            </label>
+            <label>Password
+              <input name="password" type="password" placeholder="min 6 symbols" required minlength="6" />
+            </label>
+            <button class="btn btn-primary" type="submit">Create account</button>
+          </form>
+
+          <form id="loginForm" class="pane">
+            <label>Email
+              <input name="email" type="email" placeholder="kamal@mail.com" required />
+            </label>
+            <label>Password
+              <input name="password" type="password" placeholder="********" required minlength="6" />
+            </label>
+            <button class="btn btn-primary" type="submit">Login</button>
+          </form>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="actions">
+          <button class="btn btn-soft" id="btnProfile" type="button">Get Profile</button>
+
+          <!-- ✅ external api button near profile -->
+          <button class="btn btn-ghost" type="button" id="btnRandomMeal">
+            External random meal
+          </button>
+        </div>
+
+        <pre class="out" id="profileOut">Profile output…</pre>
+
+        <div class="line"></div>
+
+        <!-- ✅ pretty external meal card -->
+        <div id="mealCard" class="meal-card" style="display:none"></div>
+      </div>
+
+      <!-- RECIPES -->
+      <div class="card">
+        <h2>Recipes</h2>
+
+        <form id="recipeForm" class="recipe-form">
+          <div class="row">
+            <label>Title
+              <input name="title" placeholder="Kamal's pumpkin pancakes" required />
+            </label>
+            <label>Time (min)
+              <input name="cookingTimeMinutes" type="number" min="0" value="10" />
+            </label>
+            <label>Servings
+              <input name="servings" type="number" min="1" value="2" />
+            </label>
+          </div>
+
+          <label>Description
+            <textarea name="description" placeholder="Short warm description…"></textarea>
+          </label>
+
+          <div class="row">
+            <label>Ingredients (one per line)
+              <textarea name="ingredients" placeholder="milk&#10;flour&#10;honey"></textarea>
+            </label>
+            <label>Steps (one per line)
+              <textarea name="steps" placeholder="mix&#10;fry&#10;serve"></textarea>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>Tags (comma separated)
+              <input name="tags" placeholder="breakfast, sweet, easy" />
+            </label>
+            <label>Image URL (optional)
+              <input name="imageUrl" placeholder="https://..." />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Create recipe</button>
+            <button class="btn btn-soft" type="button" id="btnLoad">Load recipes</button>
+          </div>
+        </form>
+
+        <div class="line"></div>
+
+        <div class="list-head">
+          <h3>List</h3>
+          <span class="muted" id="countLabel">0 items</span>
+        </div>
+
+        <div id="recipesList" class="recipes"></div>
+      </div>
+
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
